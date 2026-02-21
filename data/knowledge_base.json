@@ -1,0 +1,162 @@
+[
+  {
+    "id": "crop_001",
+    "category": "crop_disease",
+    "crop": "wheat",
+    "question": "What causes yellow leaves in wheat?",
+    "answer": "Yellow leaves in wheat (chlorosis) can be caused by: 1) Nitrogen deficiency - apply urea at 50 kg/acre, 2) Yellow rust fungal disease - spray Propiconazole 25% EC at 0.1% solution, 3) Waterlogging - ensure proper drainage, 4) Iron deficiency - apply ferrous sulphate 0.5% foliar spray. Identify by checking if yellowing starts from older leaves (nutrient) or younger leaves (rust shows orange-yellow pustules).",
+    "tags": ["wheat", "yellow leaves", "chlorosis", "nitrogen", "rust", "fungal disease"]
+  },
+  {
+    "id": "crop_002",
+    "category": "crop_disease",
+    "crop": "rice",
+    "question": "How to treat blast disease in rice?",
+    "answer": "Rice blast (caused by Magnaporthe oryzae) shows diamond-shaped lesions on leaves. Treatment: 1) Spray Tricyclazole 75% WP at 0.6 g/litre water, 2) Apply Isoprothiolane 40% EC at 1.5 ml/litre, 3) Avoid excess nitrogen fertilizer, 4) Maintain 5 cm water level in field. Preventive: use blast-resistant varieties like Pusa Basmati 1509, IR-64. Spray at first sign of infection and repeat after 10 days.",
+    "tags": ["rice", "blast", "disease", "fungal", "tricyclazole", "lesions"]
+  },
+  {
+    "id": "crop_003",
+    "category": "pest",
+    "crop": "cotton",
+    "question": "How to control bollworm in cotton?",
+    "answer": "Cotton bollworm (Helicoverpa armigera) is a major pest. Control methods: 1) Spray Chlorpyrifos 20% EC at 2.5 ml/litre, 2) Use Spinosad 45% SC at 0.3 ml/litre for organic, 3) Install pheromone traps at 5 per acre, 4) Release Trichogramma biocontrol cards at 1 lakh eggs/acre, 5) Spray neem oil 1500 ppm at 5 ml/litre. Economic threshold: spray when 5% bolls are damaged. Use Bt cotton varieties to reduce pest pressure.",
+    "tags": ["cotton", "bollworm", "pest", "helicoverpa", "chlorpyrifos", "pheromone traps"]
+  },
+  {
+    "id": "crop_004",
+    "category": "fertilizer",
+    "crop": "rice",
+    "question": "What is the recommended fertilizer dose for rice?",
+    "answer": "For irrigated rice per acre: 1) Nitrogen (N): 50-60 kg as urea (split in 3 doses - 1/3 at transplanting, 1/3 at tillering, 1/3 at panicle initiation), 2) Phosphorus (P): 24-30 kg as SSP or DAP at transplanting, 3) Potassium (K): 30-40 kg as MOP at transplanting. For hybrid varieties increase N by 20%. Apply zinc sulphate 25 kg/ha if deficiency observed. FYM/compost 5 tonnes/acre improves soil health.",
+    "tags": ["rice", "fertilizer", "nitrogen", "urea", "DAP", "potassium", "MOP"]
+  },
+  {
+    "id": "crop_005",
+    "category": "fertilizer",
+    "crop": "wheat",
+    "question": "How much fertilizer should I use for wheat?",
+    "answer": "Wheat fertilizer recommendation per acre: 1) Nitrogen: 50-55 kg (as urea 108-120 kg) - half as basal dose, half at first irrigation (crown root initiation), 2) Phosphorus: 25 kg P2O5 (as DAP 55 kg) - full at sowing, 3) Potassium: 15 kg K2O (as MOP 25 kg) - full at sowing. For late-sown wheat, reduce nitrogen by 25%. Apply sulfur 20 kg/acre if soil test shows deficiency. Use soil test for accurate recommendations.",
+    "tags": ["wheat", "fertilizer", "urea", "DAP", "nitrogen", "phosphorus"]
+  },
+  {
+    "id": "crop_006",
+    "category": "scheme",
+    "crop": "general",
+    "question": "What is PM-KISAN scheme and who is eligible?",
+    "answer": "PM-KISAN (Pradhan Mantri Kisan Samman Nidhi) provides Rs 6,000/year to farmers in 3 installments of Rs 2,000 each (every 4 months). Eligibility: 1) All landholding farmer families with cultivable land, 2) Both small and marginal farmers qualify, 3) Aadhaar card and bank account linked required. NOT eligible: institutional landholders, former/current government employees, taxpayers, professionals earning >Rs 10,000/month. Register at pmkisan.gov.in or nearest CSC center with land documents + Aadhaar + bank passbook.",
+    "tags": ["PM-KISAN", "scheme", "subsidy", "government", "6000", "benefit", "eligibility"]
+  },
+  {
+    "id": "crop_007",
+    "category": "scheme",
+    "crop": "general",
+    "question": "What is Pradhan Mantri Fasal Bima Yojana?",
+    "answer": "PMFBY is a crop insurance scheme. Key features: 1) Premium: 2% for Kharif crops, 1.5% for Rabi crops, 5% for commercial/horticulture crops - rest paid by government, 2) Covers: natural calamities, pests, diseases, post-harvest losses, 3) Sum insured: based on scale of finance approved by district, 4) How to apply: through bank where crop loan taken, or online at pmfby.gov.in, or through CSC centers, 5) Deadline: register before crop sowing season cutoff date. Required documents: Aadhaar, bank account, land records, sowing certificate.",
+    "tags": ["PMFBY", "insurance", "crop insurance", "Fasal Bima", "premium", "kharif", "rabi"]
+  },
+  {
+    "id": "crop_008",
+    "category": "pest",
+    "crop": "tomato",
+    "question": "How to control whitefly in tomato?",
+    "answer": "Whitefly in tomato spreads viral diseases (leaf curl virus). Control: 1) Yellow sticky traps at 10-15 per acre to monitor and trap, 2) Spray Imidacloprid 17.8% SL at 0.3 ml/litre or Thiamethoxam 25% WG at 0.3 g/litre, 3) Neem oil 1500 ppm at 5 ml/litre spray for organic, 4) Remove infected plants immediately, 5) Reflective mulch repels whitefly, 6) Natural enemy: Encarsia formosa (parasitic wasp) for biocontrol. Avoid spraying in flowering stage - impacts pollinators.",
+    "tags": ["tomato", "whitefly", "pest", "imidacloprid", "viral disease", "sticky traps"]
+  },
+  {
+    "id": "crop_009",
+    "category": "crop_disease",
+    "crop": "maize",
+    "question": "What is fall armyworm and how to control it in maize?",
+    "answer": "Fall Armyworm (Spodoptera frugiperda) is a serious invasive pest in maize. Signs: feeding damage in whorl, frass (excreta), ragged leaf edges, caterpillar with inverted Y on head. Control: 1) Early stage: apply Chlorantraniliprole 18.5% SC at 0.4 ml/litre into whorl, 2) Emamectin benzoate 5% SG at 0.4 g/litre spray, 3) Sand + lime mixture applied into whorl, 4) Spinetoram 11.7% SC at 0.5 ml/litre, 5) Pheromone traps at 5/acre. Economic threshold: 10% damage in whorl stage. Report to local agriculture office as it is a notifiable pest.",
+    "tags": ["maize", "fall armyworm", "spodoptera", "pest", "whorl", "chlorantraniliprole"]
+  },
+  {
+    "id": "crop_010",
+    "category": "irrigation",
+    "crop": "general",
+    "question": "How to use drip irrigation for vegetables?",
+    "answer": "Drip irrigation for vegetables: 1) System components: main line (63mm HDPE), sub-main (40mm), lateral pipes (16mm drip tape), emitters (2-4 LPH drippers), 2) Spacing: 30-45 cm between drippers for row crops, 3) Operating pressure: 1-1.5 kg/cm2, 4) Fertigation: dissolve water-soluble fertilizers in venturi injector - saves 30% fertilizer, 5) Scheduling: irrigate when soil moisture at 50% depletion (use tensiometer), 6) Government subsidy: 50-90% subsidy under PMKSY (Pradhan Mantri Krishi Sinchayee Yojana). Contact district horticulture office for subsidy.",
+    "tags": ["drip irrigation", "vegetables", "PMKSY", "fertigation", "water saving", "subsidy"]
+  },
+  {
+    "id": "crop_011",
+    "category": "fertilizer",
+    "crop": "sugarcane",
+    "question": "What fertilizer is recommended for sugarcane?",
+    "answer": "Sugarcane fertilizer per acre (12-month crop): 1) Nitrogen: 100-120 kg N (as urea 220-260 kg) - split in 4 doses (30 days, 60 days, 90 days, 120 days after planting), 2) Phosphorus: 40 kg P2O5 (DAP 87 kg) - full at planting, 3) Potassium: 60 kg K2O (MOP 100 kg) - half at planting, half at 60 days, 4) Sulfur: 20 kg/acre via gypsum, 5) Micronutrients: zinc sulphate 10 kg/acre. Ratoon crop: apply 120% of main crop N. Use soil test every 3 years for best results.",
+    "tags": ["sugarcane", "fertilizer", "nitrogen", "phosphorus", "ratoon", "urea"]
+  },
+  {
+    "id": "crop_012",
+    "category": "soil",
+    "crop": "general",
+    "question": "How to improve soil health and fertility?",
+    "answer": "Soil health improvement methods: 1) Organic matter: add FYM 5-10 tonnes/acre or compost annually - improves water retention and microbial activity, 2) Green manuring: grow Dhaincha or Sunhemp, incorporate at flowering - adds 30-40 kg N/acre, 3) Crop rotation: alternate cereals with legumes to fix nitrogen, 4) Reduce tillage: minimum tillage protects soil structure, 5) Cover crops in fallow period, 6) Soil testing every 3 years: test at nearest KVK or soil testing lab (free under government scheme), 7) pH management: apply lime if pH < 6, gypsum if pH > 8.5. Healthy soil = 50% less fertilizer needed.",
+    "tags": ["soil health", "fertility", "FYM", "compost", "green manure", "soil test", "pH"]
+  },
+  {
+    "id": "crop_013",
+    "category": "scheme",
+    "crop": "general",
+    "question": "What is Kisan Credit Card and how to apply?",
+    "answer": "Kisan Credit Card (KCC) provides short-term credit for farming needs. Features: 1) Credit limit: based on land holding and crop - typically Rs 50,000 to 3 lakh, 2) Interest rate: 7% per annum (4% with 3% government subsidy for timely repayment), 3) Validity: 5 years with annual renewal, 4) Covers: crop production, post-harvest, farm maintenance, ancillary activities, 5) How to apply: visit nearest bank/cooperative with land records + Aadhaar + passport photo + application form. Banks must decide within 14 days. Also covers fishermen and animal husbandry farmers since 2020.",
+    "tags": ["KCC", "Kisan Credit Card", "loan", "credit", "interest", "bank", "scheme"]
+  },
+  {
+    "id": "crop_014",
+    "category": "pest",
+    "crop": "rice",
+    "question": "How to control brown plant hopper in rice?",
+    "answer": "Brown Planthopper (BPH) causes 'hopper burn' in rice - circular burnt patches. Control: 1) Drain field for 3-4 days to expose insects, 2) Spray Buprofezin 25% SC at 1 ml/litre or Pymetrozine 50% WG at 0.6 g/litre, 3) Avoid excessive nitrogen and close plant spacing, 4) Use BPH resistant varieties: IR-64, Swarna, Pusa Sugandha, 5) Don't spray pyrethroids - kills natural enemies, 6) Push and count: 25 hoppers per hill is economic threshold. Avoid burning stubble - destroys natural enemies like spiders and Oligosita wasps.",
+    "tags": ["rice", "brown planthopper", "BPH", "hopper burn", "buprofezin", "pest"]
+  },
+  {
+    "id": "crop_015",
+    "category": "weather",
+    "crop": "general",
+    "question": "What to do if crops are damaged by heavy rain or flood?",
+    "answer": "Flood/heavy rain crop damage management: Immediate actions: 1) Drain excess water within 24-48 hours using pumps - rice can tolerate 3-4 days submergence, 2) Apply potassium (MOP 5 kg/acre) as foliar spray after water recedes - reduces stress, 3) Don't apply nitrogen for 10-15 days after flooding, 4) Spray urea 2% foliar to compensate nutrient loss, 5) Re-sow where seedlings are dead. Insurance: 1) Intimate PMFBY insurance company within 72 hours - call helpline 14447, 2) Photograph damage evidence, 3) Contact nearest agriculture office for relief and SDRF compensation applications.",
+    "tags": ["flood", "rain damage", "crop loss", "PMFBY", "submergence", "relief", "SDRF"]
+  },
+  {
+    "id": "crop_016",
+    "category": "crop_disease",
+    "crop": "potato",
+    "question": "How to prevent late blight in potato?",
+    "answer": "Potato late blight (Phytophthora infestans) can destroy entire crop in 2 weeks. Prevention and control: 1) Use certified blight-free seed tubers, 2) Preventive spray: Mancozeb 75% WP at 2 g/litre every 7-10 days from 30 days after emergence, 3) Curative spray: Metalaxyl + Mancozeb 72% WP at 2.5 g/litre when disease appears, 4) Avoid overhead irrigation - use drip if possible, 5) Maintain good air circulation by proper spacing (60 x 20 cm), 6) Destroy infected plants immediately and do not compost. High risk conditions: temperature 15-20°C with >90% humidity - spray preventively.",
+    "tags": ["potato", "late blight", "phytophthora", "mancozeb", "fungicide", "disease"]
+  },
+  {
+    "id": "crop_017",
+    "category": "scheme",
+    "crop": "general",
+    "question": "What subsidies are available for farm machinery?",
+    "answer": "Farm machinery subsidies available in India: 1) Sub-Mission on Agricultural Mechanisation (SMAM): 40-50% subsidy for small/marginal farmers, 25-50% for others on tractors, power tillers, harvesters, 2) Custom Hiring Centers (CHC): 40-80% subsidy to set up machinery bank for group of farmers, 3) State schemes: most states have additional 10-25% subsidy stacked on SMAM. How to apply: 1) Register on DBT Agriculture portal (agrimachinery.nic.in), 2) Get equipment quote from authorized dealer, 3) Apply online with Aadhaar, land records, bank details. Many states use lottery system for allocation.",
+    "tags": ["subsidy", "machinery", "tractor", "SMAM", "farm equipment", "custom hiring"]
+  },
+  {
+    "id": "crop_018",
+    "category": "fertilizer",
+    "crop": "general",
+    "question": "What is the difference between DAP and urea?",
+    "answer": "DAP (Di-Ammonium Phosphate) vs Urea: DAP: 1) Contains 18% N + 46% P2O5, 2) Used at sowing time as basal dose, 3) Provides both nitrogen and phosphorus, 4) Price: ~Rs 1,350/50 kg bag (subsidized), 5) Black colored granules. Urea: 1) Contains 46% N only, 2) Used for top dressing during crop growth, 3) Provides only nitrogen - fastest acting, 4) Price: ~Rs 267/50 kg bag (subsidized), 5) White colored prills. Key tip: Don't mix urea and DAP together - chemical reaction reduces effectiveness. Apply separately. Use soil test to determine actual phosphorus need before buying DAP.",
+    "tags": ["DAP", "urea", "fertilizer", "nitrogen", "phosphorus", "difference", "price"]
+  },
+  {
+    "id": "crop_019",
+    "category": "crop_disease",
+    "crop": "general",
+    "question": "How to identify and treat powdery mildew?",
+    "answer": "Powdery mildew appears as white powdery coating on leaves, stems and fruits. Affects cucurbits, grapes, wheat, roses. Control: 1) Spray wettable sulfur 80% WP at 2-3 g/litre (most effective, cheap), 2) Triadimefon 25% WP at 1 g/litre for severe infection, 3) Neem oil 1500 ppm at 5 ml/litre as organic option, 4) Bicarbonate spray: baking soda 1 tbsp + liquid soap few drops in 1 litre water for kitchen garden, 5) Remove heavily infected plant parts. Prevention: avoid overhead watering, maintain spacing for air circulation. Conditions favoring: warm days + cool nights + dry weather (unlike downy mildew which needs humidity).",
+    "tags": ["powdery mildew", "fungal disease", "sulfur", "cucurbits", "wheat", "grapes"]
+  },
+  {
+    "id": "crop_020",
+    "category": "general",
+    "crop": "general",
+    "question": "When should I sow wheat in North India?",
+    "answer": "Wheat sowing time in North India: 1) Optimal time: 1-25 November for Punjab, Haryana, UP, MP, Rajasthan, 2) Late sowing (after 25 November): every week delay reduces yield by 35-40 kg/acre, 3) Very late (after 15 December): use late sowing varieties like HD-2781, PBW-373, K-307, 4) Seed rate: 40-45 kg/acre for normal sowing, 50-55 kg/acre for late sowing, 5) Seed treatment: Carboxin + Thiram or Tebuconazole to prevent loose smut and karnal bunt. Temperature requirement: germination needs 20-25°C, growth needs 15-20°C. Sow when soil temperature drops to 20-22°C at 10 cm depth.",
+    "tags": ["wheat", "sowing time", "north india", "november", "varieties", "late sowing"]
+  }
+]

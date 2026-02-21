@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KrishiSahay — Your Farming Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green-dark: #1b4332;
+      --green:      #2d6a4f;
+      --green-mid:  #40916c;
+      --green-lite: #74c69d;
+      --green-pale: #d8f3dc;
+      --gold:       #e9c46a;
+      --gold-dark:  #c77f22;
+      --soil:       #6b4226;
+      --cream:      #fafaf2;
+      --white:      #ffffff;
+      --text:       #1c1c1c;
+      --text-mid:   #555;
+      --text-lite:  #888;
+      --border:     #dde8e2;
+      --shadow:     0 2px 16px rgba(27,67,50,0.10);
+      --radius:     14px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 60%, var(--green-mid) 100%);
+      color: white;
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    }
+
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo {
+      width: 44px; height: 44px;
+      background: var(--gold);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .header-text h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .header-text p {
+      font-size: 12px;
+      opacity: 0.75;
+      margin-top: 1px;
+    }
+
+    .header-status {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .status-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--green-lite);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    /* ── MAIN LAYOUT ── */
+    main {
+      flex: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 28px 20px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* ── LANGUAGE BAR ── */
+    .lang-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lang-label {
+      font-size: 12px;
+      color: var(--text-mid);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .lang-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .lang-pill {
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1.5px solid var(--border);
+      background: white;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--text-mid);
+      font-family: 'Noto Sans', sans-serif;
+    }
+
+    .lang-pill:hover { border-color: var(--green); color: var(--green); }
+    .lang-pill.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: white;
+      font-weight: 600;
+    }
+
+    /* ── QUERY BOX ── */
+    .query-card {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .query-card-header {
+      background: var(--green-pale);
+      padding: 12px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green-dark);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .query-body {
+      padding: 20px;
+    }
+
+    textarea#question {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-family: 'Noto Sans', 'Noto Sans Devanagari', sans-serif;
+      resize: none;
+      min-height: 90px;
+      transition: border-color 0.2s;
+      color: var(--text);
+      line-height: 1.6;
+      background: #fafffe;
+    }
+
+    textarea#question:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(64,145,108,0.12);
+    }
+
+    textarea#question::placeholder { color: #aaa; }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: white;
+      flex: 1;
+    }
+
+    .btn-primary:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-primary:disabled { background: #aaa; cursor: not-allowed; transform: none; }
+
+    .btn-voice {
+      background: var(--green-pale);
+      color: var(--green);
+      border: 1.5px solid var(--green-lite);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-voice:hover { background: var(--green-lite); color: white; }
+    .btn-voice.recording { background: #fee2e2; border-color: #f87171; color: #dc2626; animation: pulse 1s infinite; }
+
+    .btn-clear {
+      background: transparent;
+      color: var(--text-mid);
+      border: 1.5px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-clear:hover { border-color: #f87171; color: #dc2626; }
+
+    /* ── EXAMPLE CHIPS ── */
+    .examples-section {
+      padding: 0 20px 16px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .examples-label {
+      font-size: 11px;
+      color: var(--text-lite);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin: 12px 0 8px;
+      font-weight: 600;
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .chip {
+      background: var(--green-pale);
+      border: 1px solid #b7dfc8;
+      color: var(--green-dark);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .chip:hover { background: var(--green); color: white; border-color: var(--green); }
+
+    /* ── ANSWER PANEL ── */
+    #answer-panel {
+      display: none;
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    .answer-header {
+      background: linear-gradient(90deg, var(--green-dark), var(--green-mid));
+      color: white;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .answer-meta {
+      margin-left: auto;
+      font-size: 11px;
+      opacity: 0.75;
+      font-weight: 400;
+    }
+
+    .answer-body {
+      padding: 24px;
+    }
+
+    #answer-text {
+      font-size: 16px;
+      line-height: 1.85;
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+
+    /* Sources */
+    .sources-section { margin-top: 20px; }
+    .sources-label {
+      font-size: 11px;
+      color: var(--text-lite);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .source-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green-pale);
+      border: 1px solid #b7dfc8;
+      color: var(--green-dark);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin: 0 6px 6px 0;
+    }
+
+    .source-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--green-mid);
+    }
+
+    /* Feedback */
+    .feedback-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .feedback-label { font-size: 13px; color: var(--text-mid); }
+
+    .fb-btn {
+      padding: 6px 16px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: white;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.2s;
+    }
+
+    .fb-btn:hover { border-color: var(--green); transform: scale(1.1); }
+    .fb-btn.selected { background: var(--green-pale); border-color: var(--green); }
+
+    .fb-msg { font-size: 12px; color: var(--green); font-weight: 600; }
+
+    /* ── LOADING ── */
+    #loading {
+      display: none;
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    .spinner {
+      width: 44px; height: 44px;
+      border: 4px solid var(--green-pale);
+      border-top-color: var(--green);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin: 0 auto 16px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    #loading p { font-size: 14px; color: var(--text-mid); }
+    #loading small { font-size: 12px; color: var(--text-lite); }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 12px 20px;
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 0 16px;
+    }
+
+    .stat-item + .stat-item {
+      border-left: 1px solid var(--border);
+    }
+
+    .stat-num {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--text-lite);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ── OFFLINE NOTICE ── */
+    #offline-banner {
+      display: none;
+      background: #fff3cd;
+      border: 1px solid #f0c040;
+      color: #7b5a00;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--green-dark);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 16px;
+      font-size: 12px;
+    }
+
+    footer a { color: var(--green-lite); text-decoration: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .header-status { display: none; }
+      .btn-row { flex-wrap: wrap; }
+      .btn-primary { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">🌾</div>
+    <div class="header-text">
+      <h1>KrishiSahay</h1>
+      <p>AI-Powered Agricultural Assistant for Indian Farmers</p>
+    </div>
+    <div class="header-status">
+      <div class="status-dot" id="status-dot"></div>
+      <span id="status-text">Connecting...</span>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main>
+
+  <!-- Offline notice -->
+  <div id="offline-banner">⚠️ You appear to be offline. Some features may not work.</div>
+
+  <!-- Language selector -->
+  <div class="lang-bar">
+    <span class="lang-label">🌐 Language:</span>
+    <div class="lang-pills">
+      <button class="lang-pill active" data-lang="en">English</button>
+      <button class="lang-pill" data-lang="hi">हिन्दी</button>
+      <button class="lang-pill" data-lang="ta">தமிழ்</button>
+      <button class="lang-pill" data-lang="te">తెలుగు</button>
+      <button class="lang-pill" data-lang="mr">मराठी</button>
+      <button class="lang-pill" data-lang="bn">বাংলা</button>
+      <button class="lang-pill" data-lang="pa">ਪੰਜਾਬੀ</button>
+    </div>
+  </div>
+
+  <!-- Query card -->
+  <div class="query-card">
+    <div class="query-card-header">
+      🌱 Ask Your Farming Question
+    </div>
+    <div class="query-body">
+      <textarea
+        id="question"
+        placeholder="Type your question here... e.g. 'My wheat leaves are turning yellow, what should I do?' or 'What is PM-KISAN scheme?'"
+        rows="3"
+      ></textarea>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="ask-btn" onclick="askQuestion()">
+          <span>🔍</span> Get Answer
+        </button>
+        <button class="btn-voice" id="voice-btn" onclick="toggleVoice()" title="Voice Input">🎤</button>
+        <button class="btn-clear" onclick="clearAll()">✕ Clear</button>
+      </div>
+    </div>
+    <div class="examples-section">
+      <div class="examples-label">💡 Quick Examples</div>
+      <div class="chips" id="chips-en">
+        <span class="chip" onclick="useExample(this)">Wheat leaves turning yellow</span>
+        <span class="chip" onclick="useExample(this)">PM-KISAN scheme eligibility</span>
+        <span class="chip" onclick="useExample(this)">Bollworm control in cotton</span>
+        <span class="chip" onclick="useExample(this)">Fertilizer dose for rice</span>
+        <span class="chip" onclick="useExample(this)">Kisan Credit Card apply</span>
+        <span class="chip" onclick="useExample(this)">Crop insurance PMFBY</span>
+        <span class="chip" onclick="useExample(this)">When to sow wheat in North India</span>
+        <span class="chip" onclick="useExample(this)">How to improve soil fertility</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div id="loading">
+    <div class="spinner"></div>
+    <p>KrishiSahay is thinking...</p>
+    <small>Searching knowledge base and generating answer</small>
+  </div>
+
+  <!-- Answer panel -->
+  <div id="answer-panel">
+    <div class="answer-header">
+      <span>🤖</span>
+      <span>KrishiSahay's Answer</span>
+      <span class="answer-meta" id="answer-meta"></span>
+    </div>
+    <div class="answer-body">
+      <div id="answer-text"></div>
+
+      <!-- Sources -->
+      <div class="sources-section" id="sources-section" style="display:none">
+        <div class="sources-label">📚 Knowledge Sources</div>
+        <div id="sources-list"></div>
+      </div>
+
+      <!-- Feedback -->
+      <div class="feedback-row">
+        <span class="feedback-label">Was this helpful?</span>
+        <button class="fb-btn" id="fb-up"   onclick="sendFeedback(1)">👍</button>
+        <button class="fb-btn" id="fb-down" onclick="sendFeedback(-1)">👎</button>
+        <span class="fb-msg" id="fb-msg" style="display:none">Thank you! 🙏</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats bar -->
+  <div class="stats-bar" id="stats-bar" style="display:none">
+    <div class="stat-item">
+      <div class="stat-num" id="stat-queries">—</div>
+      <div class="stat-lbl">Queries Answered</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="stat-ms">—</div>
+      <div class="stat-lbl">Response Time</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="stat-lang">—</div>
+      <div class="stat-lbl">Language</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="stat-llm">—</div>
+      <div class="stat-lbl">Engine</div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  KrishiSahay &nbsp;|&nbsp; Kisan Call Centre: <a href="tel:18001801551">1800-180-1551</a> &nbsp;|&nbsp;
+  Built with FastAPI + FAISS + IBM Watsonx
+</footer>
+
+<script>
+  // ── Config ─────────────────────────────────────────────────────────────────
+  const API_BASE = window.location.origin;  // Same origin (FastAPI serves this file)
+  let selectedLang = "en";
+  let currentQueryId = null;
+  let recognition = null;
+  let isRecording = false;
+
+  // ── On load ─────────────────────────────────────────────────────────────────
+  window.addEventListener("load", async () => {
+    checkOnline();
+    await checkHealth();
+    setupVoice();
+  });
+
+  window.addEventListener("offline", () => {
+    document.getElementById("offline-banner").style.display = "block";
+  });
+
+  window.addEventListener("online", () => {
+    document.getElementById("offline-banner").style.display = "none";
+  });
+
+  function checkOnline() {
+    if (!navigator.onLine) {
+      document.getElementById("offline-banner").style.display = "block";
+    }
+  }
+
+  async function checkHealth() {
+    try {
+      const res = await fetch(`${API_BASE}/health`);
+      if (res.ok) {
+        const data = await res.json();
+        document.getElementById("status-dot").style.background = "#74c69d";
+        document.getElementById("status-text").textContent = data.demo_mode
+          ? "Demo Mode"
+          : "IBM Watsonx Connected";
+      }
+    } catch {
+      document.getElementById("status-dot").style.background = "#f87171";
+      document.getElementById("status-text").textContent = "Offline";
+    }
+  }
+
+  // ── Language selection ─────────────────────────────────────────────────────
+  document.querySelectorAll(".lang-pill").forEach(pill => {
+    pill.addEventListener("click", () => {
+      document.querySelectorAll(".lang-pill").forEach(p => p.classList.remove("active"));
+      pill.classList.add("active");
+      selectedLang = pill.dataset.lang;
+      // Update textarea placeholder
+      const placeholders = {
+        en: "Type your question here... e.g. 'My wheat leaves are turning yellow'",
+        hi: "अपना सवाल यहाँ लिखें... जैसे 'मेरे गेहूं की पत्तियां पीली हो रही हैं'",
+        ta: "உங்கள் கேள்வியை இங்கே தட்டச்சு செய்யுங்கள்...",
+        te: "మీ ప్రశ్నను ఇక్కడ టైప్ చేయండి...",
+        mr: "येथे आपला प्रश्न टाइप करा...",
+        bn: "এখানে আপনার প্রশ্ন লিখুন...",
+        pa: "ਇੱਥੇ ਆਪਣਾ ਸਵਾਲ ਲਿਖੋ..."
+      };
+      document.getElementById("question").placeholder = placeholders[selectedLang] || placeholders.en;
+    });
+  });
+
+  // ── Main query ─────────────────────────────────────────────────────────────
+  async function askQuestion() {
+    const question = document.getElementById("question").value.trim();
+    if (!question) {
+      document.getElementById("question").focus();
+      return;
+    }
+
+    // UI: show loading
+    document.getElementById("ask-btn").disabled = true;
+    document.getElementById("loading").style.display = "block";
+    document.getElementById("answer-panel").style.display = "none";
+    document.getElementById("stats-bar").style.display = "none";
+
+    try {
+      const res = await fetch(`${API_BASE}/query`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question, language: selectedLang })
+      });
+
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.detail || "Server error");
+      }
+
+      const data = await res.json();
+      showAnswer(data);
+
+    } catch (err) {
+      showError(err.message);
+    } finally {
+      document.getElementById("loading").style.display = "none";
+      document.getElementById("ask-btn").disabled = false;
+    }
+  }
+
+  function showAnswer(data) {
+    currentQueryId = data.query_id;
+
+    // Answer text
+    document.getElementById("answer-text").textContent = data.answer;
+
+    // Meta
+    const langNames = { en:"English", hi:"Hindi", ta:"Tamil", te:"Telugu", mr:"Marathi", bn:"Bengali", pa:"Punjabi" };
+    document.getElementById("answer-meta").textContent =
+      `${data.response_ms}ms · ${langNames[data.language] || data.language}`;
+
+    // Sources
+    if (data.sources && data.sources.length > 0) {
+      const srcList = document.getElementById("sources-list");
+      srcList.innerHTML = data.sources.map(s =>
+        `<span class="source-chip">
+          <span class="source-dot"></span>
+          ${s.category} — ${s.crop === 'general' ? 'General' : s.crop}
+          ${s.score ? `(${(s.score*100).toFixed(0)}% match)` : ''}
+        </span>`
+      ).join("");
+      document.getElementById("sources-section").style.display = "block";
+    } else {
+      document.getElementById("sources-section").style.display = "none";
+    }
+
+    // Reset feedback
+    document.getElementById("fb-up").classList.remove("selected");
+    document.getElementById("fb-down").classList.remove("selected");
+    document.getElementById("fb-msg").style.display = "none";
+
+    // Stats bar
+    document.getElementById("stat-queries").textContent = "✓";
+    document.getElementById("stat-ms").textContent = data.response_ms + "ms";
+    document.getElementById("stat-lang").textContent = (langNames[data.language] || data.language);
+    document.getElementById("stat-llm").textContent = data.llm_used === "ibm_watsonx" ? "Watsonx" : "KB";
+
+    document.getElementById("answer-panel").style.display = "block";
+    document.getElementById("stats-bar").style.display = "flex";
+    document.getElementById("answer-panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function showError(msg) {
+    document.getElementById("answer-text").textContent =
+      `❌ Error: ${msg}\n\nPlease try again or contact Kisan Call Centre: 1800-180-1551`;
+    document.getElementById("sources-section").style.display = "none";
+    document.getElementById("answer-panel").style.display = "block";
+  }
+
+  // ── Examples ───────────────────────────────────────────────────────────────
+  function useExample(el) {
+    document.getElementById("question").value = el.textContent;
+    document.getElementById("question").focus();
+  }
+
+  function clearAll() {
+    document.getElementById("question").value = "";
+    document.getElementById("answer-panel").style.display = "none";
+    document.getElementById("stats-bar").style.display = "none";
+    document.getElementById("question").focus();
+  }
+
+  // ── Enter key to submit ────────────────────────────────────────────────────
+  document.getElementById("question").addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      askQuestion();
+    }
+  });
+
+  // ── Feedback ───────────────────────────────────────────────────────────────
+  async function sendFeedback(rating) {
+    if (!currentQueryId) return;
+    document.getElementById(rating > 0 ? "fb-up" : "fb-down").classList.add("selected");
+    document.getElementById("fb-msg").style.display = "inline";
+
+    try {
+      await fetch(`${API_BASE}/feedback`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query_id: currentQueryId, rating })
+      });
+    } catch {}
+  }
+
+  // ── Voice Input ────────────────────────────────────────────────────────────
+  function setupVoice() {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      document.getElementById("voice-btn").title = "Voice input not supported in this browser";
+      document.getElementById("voice-btn").style.opacity = "0.5";
+      return;
+    }
+
+    recognition = new SpeechRecognition();
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    recognition.onresult = (event) => {
+      const transcript = event.results[0][0].transcript;
+      document.getElementById("question").value = transcript;
+      stopRecording();
+    };
+
+    recognition.onerror = () => stopRecording();
+    recognition.onend   = () => stopRecording();
+  }
+
+  function toggleVoice() {
+    if (!recognition) return;
+    if (isRecording) {
+      recognition.stop();
+      stopRecording();
+    } else {
+      const langMap = { en:"en-IN", hi:"hi-IN", ta:"ta-IN", te:"te-IN", mr:"mr-IN", bn:"bn-IN", pa:"pa-IN" };
+      recognition.lang = langMap[selectedLang] || "en-IN";
+      recognition.start();
+      isRecording = true;
+      document.getElementById("voice-btn").classList.add("recording");
+      document.getElementById("voice-btn").textContent = "⏹";
+    }
+  }
+
+  function stopRecording() {
+    isRecording = false;
+    const btn = document.getElementById("voice-btn");
+    btn.classList.remove("recording");
+    btn.textContent = "🎤";
+  }
+</script>
+</body>
+</html>
